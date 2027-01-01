@@ -136,7 +136,7 @@ body.scn main.w{max-width:none;padding:0}
 body.scn nav{position:fixed;left:0;right:0;transition:transform .3s;background:#ffffffe6;backdrop-filter:blur(12px)}body.scn nav .w{max-width:calc(var(--bw,1200px) + 48px);padding:12px 24px}body.scn nav.up{transform:translateY(-100%)}
 body.scn{background:#f3f3f5}
 body.scn #m{padding-top:73px;padding-bottom:32px;display:grid;row-gap:0;justify-content:center;justify-items:center;min-width:max-content}
-body.scn #m>.stage,body.scn #m>.nxt{width:var(--pw,1200px)}
+body.scn #m>.stage,body.scn #m>.pn{width:var(--pw,1200px)}body.scn.mx #m>.pn{padding:0 24px;box-sizing:border-box}
 body.scn.mx #m{padding-top:49px}
 body.scn footer{background:#f3f3f5}
 #zm{position:fixed;right:12px;bottom:12px;z-index:6;display:flex;align-items:center;height:26px;background:#fffffff2;color:#333;border-radius:8px;box-shadow:0 0 0 1px #0000001f,0 2px 8px #0000001a;transform:scale(var(--iz,1));transform-origin:100% 100%;overflow:hidden}
@@ -175,7 +175,7 @@ html.rv .stage.in .sc .ly{transition:opacity .7s ease var(--d,0s),translate .7s 
 .cfn{display:flex;align-items:center;gap:.5em;font-size:.94cqw;opacity:.75;margin-top:1.6cqw}.cfn svg{width:1.25em;height:1.25em}
 .cfm{padding:48px 0}.cfm h2{margin:0;font-size:28px}.cfm h3{margin-top:40px}.cfm .cfs{color:#666;margin:8px 0 24px}.cfm dl{gap:8px}.cfm dl div{grid-template-columns:80px 1fr}.cfm dt{font-weight:700;color:#111;font-size:15px}.cfm dd{color:#444;margin:0;font-size:15px}.cfm .cfl{margin:12px 0 16px}.cfm .cfl li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #eee;font-weight:600}.cfm .cfn{font-size:14px;margin:0 0 32px}.cfm figure{margin:0 0 32px}.cfm .mz{aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid #eee}.cfm figcaption{margin-top:10px;font-size:14px;color:#555}
 .card .th.lk0c{color:#fff}
-</style><style>#work{margin-top:56px}</style><style>footer .w{text-align:center}.eodbox{display:flex;flex-direction:column;align-items:center;gap:18px;padding:48px 0 16px}.eod{font-size:22px;font-weight:800;letter-spacing:.3em;margin-right:-.3em;color:#1E1B33}.totop{border:1px solid #0000001f;background:#fff;color:#1E1B33;border-radius:999px;padding:10px 20px;font:600 14px/1 Pretendard,system-ui,sans-serif;cursor:pointer}.totop:hover{background:#1E1B33;color:#fff}.totop:focus-visible{outline:2px solid #5A46FA;outline-offset:2px}</style></head><body>
+</style><style>#work{margin-top:56px}</style><style>footer .w{text-align:center}.eodbox{display:flex;flex-direction:column;align-items:center;gap:18px;padding:48px 0 16px}.eod{font-size:22px;font-weight:800;letter-spacing:.3em;margin-right:-.3em;color:#1E1B33}.totop{border:1px solid #0000001f;background:#fff;color:#1E1B33;border-radius:999px;padding:10px 20px;font:600 14px/1 Pretendard,system-ui,sans-serif;cursor:pointer}.totop:hover{background:#1E1B33;color:#fff}.totop:focus-visible{outline:2px solid #5A46FA;outline-offset:2px}</style><style>.pn{display:flex;justify-content:space-between;align-items:stretch;gap:48px}.pn .nxt{justify-content:flex-start}.pn .nxt:not(.prv){text-align:right;margin-left:auto}.nxt.prv:hover span:last-child{transform:none}.nxt.prv:hover span:first-child{transform:translateX(-8px)}.pnm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}</style></head><body>
 <nav><div class="w"><a href="#">JUNGHO KWON</a><div class="r"><a href="#work">Work</a><a href="#about">About</a></div></div></nav>
 <main class="w" id="m"></main>
 <footer><div class="w"><div>kwonjh28@gmail.com</div></div></footer><template id="t-xr"><div class="pj xr"><section class="s"><h1>모빌리티에서의 안전한 XR 사용을 위한<br>웨어러블 디바이스 및 인터랙션 전환 시스템</h1><p class="k" style="margin-top:12px">Taming XR Zombies</p>
@@ -254,12 +254,15 @@ const END='<div class="eodbox"><div class="eod">E.O.D</div><button type="button"
 function home(){return `<h2 id="work">Work</h2><div class="grid">${D.p.map(card).join('')}</div>
 <h2 id="about">Experience</h2>${D.e.map(e=>`<div class="row"><div class="sm">${e[1]}</div><div><b>${e[0]}</b><div>${e[2]}</div></div></div>`).join('')}
 <h2>About</h2>${[["Education","B.F.A. in Industrial Design, Hongik University"],["Awards","Red Dot Design Award 2025 · AutomotiveUI 2025 (ACM Library)"],["Design","Figma, Photoshop, Illustrator, After Effects, Premiere Pro"],["AI 활용","바이브코딩 기반 UI 프로토타입·사용성 테스트, 생성형 AI를 활용한 UX 스토리보드·시나리오 영상"],["Language","Korean (Native), English (OPIc IH)"]].map(a=>`<div class="row"><div class="sm">${a[0]}</div><div>${a[1]}</div></div>`).join('')}${END}`}
-function detail(p){const sg=document.getElementById('s-'+p.id);if(sg&&WD.matches)return sceneHTML(p,sg);const t=document.getElementById('t-'+p.id);if(t){const nx=D.p[(D.p.indexOf(p)+1)%D.p.length];return t.innerHTML+END+`<a class="btn" href="#${nx.id}">다음 프로젝트: ${nx.name} →</a>`}const i=D.p.indexOf(p),nx=D.p[(i+1)%D.p.length],ls=p.links||(p.link?[p.link]:[]);
+const around=p=>{const i=D.p.indexOf(p),l=D.p.length;return [D.p[(i+l-1)%l],D.p[(i+1)%l]]};
+const pnBtns=p=>{const [pv,nx]=around(p);return `<div class="pnm"><a class="btn" href="#${pv.id}">← 이전 프로젝트: ${pv.name}</a><a class="btn" href="#${nx.id}">다음 프로젝트: ${nx.name} →</a></div>`};
+const pnWide=p=>{const [pv,nx]=around(p);return `<div class="pn"><a class="nxt prv" href="#${pv.id}"><span aria-hidden="true">←</span><span><small>이전 프로젝트</small>${pv.name}</span></a><a class="nxt" href="#${nx.id}"><span><small>다음 프로젝트</small>${nx.name}</span><span aria-hidden="true">→</span></a></div>`};
+function detail(p){const sg=document.getElementById('s-'+p.id);if(sg&&WD.matches)return sceneHTML(p,sg);const t=document.getElementById('t-'+p.id);if(t){return t.innerHTML+END+pnBtns(p)}const ls=p.links||(p.link?[p.link]:[]);
 return `<section class="hero"><div class="sm">${p.tag}${p.award?' · '+p.award:''}</div><h1 style="font-size:clamp(28px,4vw,44px);margin-top:8px">${p.title}</h1><p style="max-width:760px">${p.over}</p>${ls.map(l=>`<a class="btn" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</section>
 <dl><div><dt>Member</dt><dd>${p.member}</dd></div><div><dt>Period</dt><dd>${p.period}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div></dl>
 <div class="pts">${p.points.map(x=>`<div class="pt"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div><h2>Project Detail</h2>
 ${p.slides.map((s,k)=>`<img class="slide" src="${n(s)}" alt="${p.name} 장표 ${k+1}" onerror="this.outerHTML='<div class=ph>장표 ${k+1} 이미지 자리</div>'">`).join('')}
-${END}<a class="btn" href="#${nx.id}">다음 프로젝트: ${nx.name} →</a>`}
+${END}${pnBtns(p)}`}
 let io,io2;
 /* page size: slides sit 1200px wide at 100%. Browser zoom is followed (zr) so it really enlarges them, and the pill does the same inside the page. */
 const ZB=[.5,.75,1,1.25,1.5,1.75];let zs=1,zr=1,ld=devicePixelRatio,lw=innerWidth;
@@ -272,7 +275,7 @@ function zoom(v){if(v===zs)return;keep(()=>{zs=v;size()});pill()}
 const step=d=>{const t=steps();zoom(t[Math.max(0,Math.min(t.length-1,zi()+d))])};
 function pill(){const e=document.getElementById('zm');if(!e)return;const [a,p,b]=e.children,i=zi(),l=steps().length-1;p.textContent=!i?'최소':i===l?'최대':Math.round(zs*100)+'%';a.disabled=!i;b.disabled=i===l}
 addEventListener('resize',()=>{const q=devicePixelRatio/ld,was=WD.matches;if((q>1.01&&innerWidth<lw*.99)||(q<.99&&innerWidth>lw*1.01))zr*=lw/innerWidth;ld=devicePixelRatio;lw=innerWidth;if(was!==WD.matches)return r();keep(size);pill()});
-function sceneHTML(p,sg){const nx=D.p[(D.p.indexOf(p)+1)%D.p.length];return `<h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">${p.title}</h1>`+sg.innerHTML+END+`<a class="nxt" href="#${nx.id}"><span><small>다음 프로젝트</small>${nx.name}</span><span aria-hidden="true">→</span></a>`}
+function sceneHTML(p,sg){return `<h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">${p.title}</h1>`+sg.innerHTML+END+pnWide(p)}
 function scene(p){document.getElementById('dots')?.remove();document.getElementById('zm')?.remove();io&&io.disconnect();io2&&io2.disconnect();const st=[...m.querySelectorAll('.stage')];document.body.classList.toggle('scn',st.length>0);document.documentElement.classList.remove('rv');if(!st.length)return;size();
 const src=[document.getElementById('t-'+p.id),document.getElementById('s-x')];
 m.querySelectorAll('[data-slot]').forEach(s=>{const k=s.dataset.slot;for(const t of src){const u=t&&t.content.querySelector('[data-ui="'+k+'"]');if(u){const c=u.cloneNode(true),a=s.closest('[data-slot-attr]');if(a){const q=a.dataset.slotAttr.split('=');c.setAttribute(q[0],q[1])}s.replaceChildren(c);break}}});
